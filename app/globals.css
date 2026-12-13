@@ -1,26 +1,136 @@
+/* =========================================
+   PHOENIX COFFEE COMPANY
+   GLOBAL STYLES · TAILWIND CSS v4
+   Tokens, fonts, keyframes and base only.
+   All component styling lives in Tailwind classes.
+========================================= */
+
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap");
+
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* =========================================
+   THEME
+   Gives you: bg-espresso, text-cream, border-copper/40,
+   font-serif, animate-reveal-up, …
+========================================= */
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+@theme {
+  --color-espresso: #100905;
+  --color-dark-brown: #1c100a;
+  --color-coffee-brown: #351c10;
+  --color-copper: #c87942;
+  --color-amber: #e8a36a;
+  --color-cream: #f6eee4;
+  --color-sand: #d0bfb0;
+  --color-muted: #b8a99a;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  --font-serif: "Playfair Display", serif;
+  --font-sans: "DM Sans", sans-serif;
+
+  --ease-out-expo: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  /* entrance + ambient motion */
+  --animate-slide-in-left: slideInLeft 0.9s var(--ease-out-expo) both;
+  --animate-reveal-up: revealUp 1s var(--ease-out-expo) both;
+  --animate-fade-up: fadeUp 0.9s var(--ease-out-expo) both;
+  --animate-line-grow: lineGrow 0.9s var(--ease-out-expo) both;
+  --animate-hero-zoom: heroZoom 18s ease-in-out infinite alternate;
+  --animate-ember: ember 10s linear infinite;
+  --animate-glow: glow 6s ease-in-out infinite;
+  --animate-scroll-line: scrollLine 2.2s ease-in-out infinite;
+  --animate-float: float 5s ease-in-out infinite;
+
+  @keyframes slideInLeft {
+    from { opacity: 0; transform: translateX(-70px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+  @keyframes revealUp {
+    from { transform: translateY(110%); }
+    to { transform: translateY(0); }
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes lineGrow {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+  @keyframes heroZoom {
+    from { transform: scale(1); }
+    to { transform: scale(1.08); }
+  }
+  @keyframes ember {
+    0% { opacity: 0; transform: translate3d(0, 0, 0) scale(0.7); }
+    10% { opacity: 0.9; }
+    100% { opacity: 0; transform: translate3d(var(--drift, 30px), -85vh, 0) scale(0.2); }
+  }
+  @keyframes glow {
+    0%, 100% { opacity: 0.6; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.15); }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-10px) rotate(2deg); }
+  }
+  @keyframes scrollLine {
+    0% { transform: scaleX(0); transform-origin: left; }
+    50% { transform: scaleX(1); transform-origin: left; }
+    51% { transform-origin: right; }
+    100% { transform: scaleX(0); transform-origin: right; }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* =========================================
+   BASE
+   (Tailwind's preflight already resets margin,
+   padding and box-sizing.)
+========================================= */
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+  }
+
+  body {
+    background-color: var(--color-espresso);
+    color: var(--color-cream);
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  ::selection {
+    background-color: var(--color-copper);
+    color: white;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-amber);
+    outline-offset: 4px;
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
